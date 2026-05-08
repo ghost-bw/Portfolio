@@ -40,7 +40,7 @@ const allProjects = [
     description: 'A React & Python-based platform to generate customized QR codes with logos and color personalization.',
     tech: ['React', 'TypeScript', 'Python', 'FastAPI'],
     github: 'https://github.com/ghost-bw/QR-CODE-GENERATOR',
-    live: 'https://qr-gen-pro.vercel.app/'
+    live: 'https://qr-code-generator-ten-lemon.vercel.app/'
   },
   {
     title: 'Flappy Bird Game',
@@ -53,20 +53,13 @@ const allProjects = [
     description: 'A content-based recommendation system that suggests movies based on user preferences and movie metadata.',
     tech: ['Python', 'Jupyter', 'Pandas', 'Scikit-Learn'],
     github: 'https://github.com/ghost-bw/MOVIE_RECOMMENDER',
-    live: 'https://movie-rec-sys.streamlit.app/'
-  },
-  {
-    title: 'Careers Website',
-    description: 'A dedicated platform for job listings, career guidance, and recruitment management.',
-    tech: ['Python', 'Flask/Django', 'SQLite', 'HTML/CSS'],
-    github: 'https://github.com/ghost-bw/CAREERS_WEBSITE'
   },
   {
     title: 'Robotics Club Website',
     description: 'The official website for the Robotics Club, showcasing events, workshops, and project achievements.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/ghost-bw/ROBOTICSSITE',
-    live: 'https://robotics-nitm.vercel.app/'
+    live: 'https://yabhakriti-nitm.netlify.app/'
   },
 ];
 
