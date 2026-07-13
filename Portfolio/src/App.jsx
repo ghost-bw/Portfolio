@@ -41,7 +41,7 @@ const App = () => {
 
   return (
     <Router>
-      <div className="relative min-h-screen transition-colors duration-500 selection:bg-indigo-500 selection:text-white bg-white dark:bg-[#020617]">
+      <div className="relative min-h-screen transition-colors duration-500 selection:bg-indigo-500 selection:text-white bg-pink-50 dark:bg-[#020617]">
         <CustomCursor />
         <Navbar isDark={isDark} setIsDark={setIsDark} />
         

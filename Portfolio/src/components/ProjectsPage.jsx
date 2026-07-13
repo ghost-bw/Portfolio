@@ -3,25 +3,82 @@ import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import { HiArrowNarrowLeft } from 'react-icons/hi';
 import { Link } from 'react-router-dom';
 
+// Image Imports
+import roboticsImg1 from '../assets/Roobtics Site/image.png';
+import roboticsImg2 from '../assets/Roobtics Site/image1.png';
+import roboticsImg3 from '../assets/Roobtics Site/image2.png';
+
+import taskMgmtImg1 from '../assets/Task Management Agent/image.png';
+import taskMgmtImg2 from '../assets/Task Management Agent/image copy.png';
+
+import nexawearImg1 from '../assets/Nexawear/image.png';
+import nexawearImg2 from '../assets/Nexawear/image copy.png';
+import nexawearImg3 from '../assets/Nexawear/image copy 2.png';
+
+import stockmanImg1 from '../assets/Stcokman/image.png';
+import stockmanImg2 from '../assets/Stcokman/image copy.png';
+import stockmanImg3 from '../assets/Stcokman/image copy 2.png';
+import stockmanImg4 from '../assets/Stcokman/image copy 3.png';
+import stockmanImg5 from '../assets/Stcokman/image copy 4.png';
+
+import qrImg1 from '../assets/QR Code/image.png';
+import qrImg2 from '../assets/QR Code/image copy.png';
+import qrImg3 from '../assets/QR Code/image copy 2.png';
+
+import studyrathaImg1 from '../assets/Studyratha/image.png';
+import studyrathaImg2 from '../assets/Studyratha/image copy.png';
+import studyrathaImg3 from '../assets/Studyratha/image copy 2.png';
+
+import resumeProImg1 from '../assets/RProfile.ai/image.png';
+
+import flappyBirdImg1 from '../assets/FlappyBird/image.png';
+import flappyBirdImg2 from '../assets/FlappyBird/image copy.png';
+import incidentBotImg1 from '../assets/IncidentBot/image.png';
+
 const allProjects = [
+   {
+    title: 'ResumePro',
+    description: 'An AI-powered career pr eparation platform combining ATS resume optimization, mock interviews, speech-to-text feedback, and coding challenge assessments.',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'LangChain', 'OpenAI', 'Tailwind'],
+    github: 'https://github.com/ghost-bw/RProfile.ai',
+    images: [resumeProImg1]
+  },
+    {
+    title: 'AutoIncident-Bot',
+    description: 'An event-driven automation pipeline that detects CI/CD build/deployment failures via GitHub webhooks, diagnoses root causes using LLM agents, and creates deduplicated Jira tickets with Slack alerts.',
+    tech: ['n8n', 'Jira API', 'Slack API', 'Supabase', 'GitHub Webhooks'],
+    github: 'https://github.com/ghost-bw/AutoIncident-Bot',
+    images: [incidentBotImg1]
+  },
+   {
+    title: 'studyratha',
+    description: 'A personal and group task management application designed to organize workflow tasks, set deadlines, and track collaborative project progress.',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB'],
+    github: 'https://github.com/ghost-bw/studyratha',
+    live: 'https://studyratha.vercel.app/',
+    images: [studyrathaImg1, studyrathaImg2, studyrathaImg3]
+  },
+   {
+    title: 'Nexawear',
+    description: 'MERN Stack clothing brand featuring an AI-powered virtual trial system, WhatsApp automation, and an admin dashboard.',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Gemini API', 'Tailwind'],
+    github: 'https://github.com/ghost-bw/AI-POWERED-CLOTHINGBRAND',
+    images: [nexawearImg1, nexawearImg2, nexawearImg3]
+  },
   {
     title: 'Task Management Agent',
     description: 'LLM-Powered Text-to-SQL Assistant using LangChain and LangGraph for dynamic natural language to SQL conversion with memory.',
     tech: ['LangChain', 'LangGraph', 'Groq API', 'SQLite', 'Streamlit', 'Python'],
     github: 'https://github.com/ghost-bw/SQL_AGENT',
-    live: 'https://sql-agent-demo.streamlit.app/'
+    images: [taskMgmtImg1, taskMgmtImg2]
   },
-  {
-    title: 'Nexawear',
-    description: 'MERN Stack clothing brand featuring an AI-powered virtual trial system, WhatsApp automation, and an admin dashboard.',
-    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Gemini API', 'Tailwind'],
-    github: 'https://github.com/ghost-bw/AI-POWERED-CLOTHINGBRAND',
-  },
+ 
   {
     title: 'StockMan',
     description: 'Stock simulation platform with virtual cash, real-time market news APIs, and competitive investment performance contests.',
     tech: ['Node.js', 'Express', 'SQLite3', 'JavaScript', 'HTML/CSS'],
     github: 'https://github.com/ghost-bw/STOCKMAN',
+    images: [stockmanImg1, stockmanImg2, stockmanImg3, stockmanImg4, stockmanImg5]
   },
   {
     title: 'Gait Recognition & Activity Checker',
@@ -40,13 +97,15 @@ const allProjects = [
     description: 'A React & Python-based platform to generate customized QR codes with logos and color personalization.',
     tech: ['React', 'TypeScript', 'Python', 'FastAPI'],
     github: 'https://github.com/ghost-bw/QR-CODE-GENERATOR',
-    live: 'https://qr-code-generator-ten-lemon.vercel.app/'
+    live: 'https://qr-code-generator-ten-lemon.vercel.app/',
+    images: [qrImg1, qrImg2, qrImg3]
   },
   {
     title: 'Flappy Bird Game',
     description: 'A fully functional clone of the Flappy Bird game with smooth physics, collision detection, and dynamic background.',
     tech: ['Java', 'Swing', 'AWT'],
-    github: 'https://github.com/ghost-bw/FLAPPYBIRD-GAME'
+    github: 'https://github.com/ghost-bw/FLAPPYBIRD-GAME',
+    images: [flappyBirdImg1, flappyBirdImg2]
   },
   {
     title: 'Movie Recommender',
@@ -59,17 +118,79 @@ const allProjects = [
     description: 'The official website for the Robotics Club, showcasing events, workshops, and project achievements.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/ghost-bw/ROBOTICSSITE',
-    live: 'https://yabhakriti-nitm.netlify.app/'
+    live: 'https://yabhakriti-nitm.netlify.app/',
+    images: [roboticsImg1, roboticsImg2, roboticsImg3]
   },
+
+ 
+ 
+  {
+    title: 'Hostel Management System',
+    description: 'A MERN stack system for managing hostel registrations, room allocations, fee tracking, student complaints, and notice board announcements.',
+    tech: ['React', 'Redux', 'Node.js', 'Express', 'MongoDB', 'Tailwind'],
+    github: 'https://github.com/ghost-bw/Hostel_Management_System'
+  }
 ];
 
 import { DotBackground } from './lightswind/grid-dot-backgrounds';
 import Footer from './Footer';
 
+const ProjectImageSlider = ({ images, title, onImageClick }) => {
+  const [currentIndex, setCurrentIndex] = React.useState(0);
+
+  React.useEffect(() => {
+    if (!images || images.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [images]);
+
+  if (!images || images.length === 0) return null;
+
+  return (
+    <div 
+      className="relative w-full h-full cursor-zoom-in" 
+      onClick={() => onImageClick && onImageClick(images[currentIndex])}
+    >
+      {images.map((img, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isNext = idx === (currentIndex + 1) % images.length;
+        if (!isCurrent && !isNext) return null;
+        return (
+          <img
+            key={idx}
+            src={img}
+            alt={`${title} screenshot ${idx + 1}`}
+            loading="lazy"
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+              isCurrent ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
+          />
+        );
+      })}
+    </div>
+  );
+};
+
 const ProjectsPage = () => {
+  const [selectedImage, setSelectedImage] = React.useState(null);
+
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedImage(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   return (
     <>
-      <div className="min-h-screen bg-white dark:bg-[#020617] pt-24 pb-32 px-4">
+      <div className="min-h-screen bg-pink-50 dark:bg-[#020617] pt-20 pb-20 px-4 md:pt-24 md:pb-32 md:px-8">
         <div className="max-w-7xl mx-auto">
           <Link to="/" className="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-widest text-sm mb-12 group">
             <HiArrowNarrowLeft size={20} className="transition-transform group-hover:-translate-x-2" />
@@ -83,17 +204,33 @@ const ProjectsPage = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-fr">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 auto-rows-fr">
             {allProjects.map((project, index) => (
-              <div key={index} className="group bg-white dark:bg-slate-900 overflow-hidden rounded-3xl border border-gray-200 dark:border-white/10 hover:shadow-2xl transition-shadow duration-300 flex flex-col h-full">
-                <div className="h-48 bg-gray-100 dark:bg-gray-800 flex items-center justify-center relative overflow-hidden shrink-0">
-                  <div className="text-gray-300 dark:text-gray-600">
-                    <FaGithub size={64} />
-                  </div>
+              <div key={index} className="group bg-white dark:bg-slate-900 overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 hover:shadow-2xl transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1 flex flex-col h-full">
+                <div className="h-32 bg-gray-100 dark:bg-gray-800 flex items-center justify-center relative overflow-hidden shrink-0">
+                  {project.images && project.images.length > 0 ? (
+                    <ProjectImageSlider 
+                      images={project.images} 
+                      title={project.title} 
+                      onImageClick={setSelectedImage}
+                    />
+                  ) : project.image ? (
+                    <img 
+                      src={project.image} 
+                      alt={project.title} 
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 cursor-zoom-in" 
+                      onClick={() => setSelectedImage(project.image)}
+                    />
+                  ) : (
+                    <div className="text-gray-300 dark:text-gray-600">
+                      <FaGithub size={48} />
+                    </div>
+                  )}
                 </div>
-                <div className="p-8 flex flex-col flex-grow">
-                  <div className="flex justify-between items-start mb-4 gap-4">
-                    <h3 className="text-2xl font-black text-gray-900 dark:text-white leading-tight">{project.title}</h3>
+                <div className="p-6 flex flex-col flex-grow">
+                  <div className="flex justify-between items-start mb-3 gap-4">
+                    <h3 className="text-xl font-black text-gray-900 dark:text-white leading-tight">{project.title}</h3>
                     <div className="flex gap-2 shrink-0">
                       {project.live && (
                         <a href={project.live} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-500 transition-colors" title="Live Link">
@@ -107,7 +244,7 @@ const ProjectsPage = () => {
                       )}
                     </div>
                   </div>
-                  <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 font-medium flex-grow">{project.description}</p>
+                  <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed mb-4 font-medium flex-grow">{project.description}</p>
                   <div className="flex flex-wrap gap-2 mt-auto">
                     {project.tech.map((techItem, techIndex) => (
                       <span key={techIndex} className="px-3 py-1 rounded-lg text-[10px] font-bold bg-gray-100 dark:bg-white/10 text-indigo-700 dark:text-indigo-300 border border-gray-200 dark:border-indigo-900/50 uppercase tracking-wider">
@@ -121,6 +258,32 @@ const ProjectsPage = () => {
           </div>
         </div>
       </div>
+
+      {/* Lightbox Modal */}
+      {selectedImage && (
+        <div 
+          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 backdrop-blur-sm cursor-zoom-out"
+          onClick={() => setSelectedImage(null)}
+        >
+          <button 
+            className="absolute top-4 right-4 md:top-6 md:right-6 text-white hover:text-gray-300 transition-colors bg-white/10 hover:bg-white/20 p-3 rounded-full cursor-pointer"
+            onClick={() => setSelectedImage(null)}
+            aria-label="Close image view"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          
+          <img 
+            src={selectedImage} 
+            alt="Project Preview" 
+            className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl transition-all duration-300"
+            onClick={(e) => e.stopPropagation()} 
+          />
+        </div>
+      )}
+
       <Footer />
     </>
   );

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
 import { 
   SiC, SiCplusplus, SiPython, SiJavascript, SiHtml5, SiCss, SiGnubash,
   SiLangchain, SiStreamlit, SiNumpy, SiPandas,
@@ -68,6 +69,7 @@ const skillCategories = [
     title: 'Tools & Systems',
     skills: [
       { name: 'Git', icon: <SiGit /> },
+     
       { name: 'Linux', icon: <SiLinux /> },
       { name: 'PowerBI', icon: <FaChartBar /> },
       { name: 'Excel', icon: <FaFileExcel /> },

@@ -7,9 +7,16 @@ gsap.registerPlugin(ScrollTrigger);
 const qualifications = [
   {
     type: 'experience',
+    title: 'Software Development Intern',
+    organization: 'Vir SofTech Pvt Ltd',
+    date: 'Present',
+    description: 'Working on Document Management System and optimising the product performance.',
+  },
+  {
+    type: 'experience',
     title: 'Full Stack Development Intern',
     organization: 'Ransh Innovations',
-    date: 'Present',
+    date: 'Jan 2026-June 2026',
     description: 'Developing projects based on the MERN Stack, focusing on scalable web architectures.',
   },
   {
@@ -84,22 +91,22 @@ const Qualifications = () => {
           </p>
         </div>
 
-        <div className="relative border-l-2 border-indigo-600/30 dark:border-indigo-400/20 ml-4 sm:ml-8 pl-8 sm:pl-12 space-y-12">
+        <div className="relative border-l-2 border-indigo-600/30 dark:border-indigo-400/20 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-8">
           {qualifications.map((item, index) => (
             <div key={index} className="timeline-item relative">
-              <div className="absolute -left-[41px] sm:-left-[57px] top-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-indigo-600 dark:bg-indigo-500 border-4 border-white dark:border-[#020617] shadow-xl" />
+              <div className="absolute -left-[35px] sm:-left-[49px] top-1.5 w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-indigo-600 dark:bg-indigo-500 border-4 border-white dark:border-[#020617] shadow-xl" />
               
-              <div className="p-6 sm:p-8 rounded-3xl bg-white/40 dark:bg-white/5 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-lg hover:bg-white/60 dark:hover:bg-white/10 transition-all duration-500">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                  <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full w-fit ${item.type === 'experience' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'}`}>
+              <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0f172a] border border-gray-200 dark:border-white/10 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-[1.01] hover:-translate-y-0.5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
+                  <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full w-fit ${item.type === 'experience' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'}`}>
                     {item.type}
                   </span>
-                  <span className="text-sm font-bold text-gray-500 dark:text-gray-400">{item.date}</span>
+                  <span className="text-xs font-bold text-gray-500 dark:text-gray-400">{item.date}</span>
                 </div>
                 
-                <h3 className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white font-playfair mb-1">{item.title}</h3>
-                <p className="text-indigo-600 dark:text-indigo-400 font-bold mb-4">{item.organization}</p>
-                <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed font-medium">
+                <h3 className="text-lg sm:text-xl font-black text-gray-900 dark:text-white font-playfair mb-0.5">{item.title}</h3>
+                <p className="text-indigo-600 dark:text-indigo-400 text-sm font-bold mb-3">{item.organization}</p>
+                <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed font-medium">
                   {item.description}
                 </p>
               </div>
