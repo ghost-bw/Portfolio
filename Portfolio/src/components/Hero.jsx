@@ -1,10 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import VantaBackground from './VantaBackground';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Hero = ({ isDark }) => {
   const sectionRef = useRef(null);
   const titleRef = useRef(null);
+  const nameRef = useRef(null);
   const subtitleRef = useRef(null);
   const ctaRef = useRef(null);
 
@@ -12,6 +16,7 @@ const Hero = ({ isDark }) => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
+      // Entrance animation
       tl.from(titleRef.current.children, {
         y: 100,
         opacity: 0,
@@ -29,6 +34,18 @@ const Hero = ({ isDark }) => {
         duration: 0.8,
         stagger: 0.2,
       }, '-=0.6');
+
+      // Scroll-driven zoom effect on "Raunak Prabhakar"
+      gsap.to(nameRef.current, {
+        scale: 1.35,
+        letterSpacing: '0.05em',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.5,
+        },
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -45,7 +62,7 @@ const Hero = ({ isDark }) => {
             <h1 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-gray-900 dark:text-white font-playfair mb-4 leading-tight text-balance">
               Hi, I'm
             </h1>
-            <h1 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 leading-tight text-balance mb-8">
+            <h1 ref={nameRef} className="hero-name-animated text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-tight text-balance mb-8 cursor-pointer select-none">
               Raunak Prabhakar
             </h1>
           </div>

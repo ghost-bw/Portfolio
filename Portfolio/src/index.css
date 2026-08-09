@@ -79,3 +79,48 @@ h3,
 ::-webkit-scrollbar-thumb {
   @apply bg-indigo-500/40 rounded-full hover:bg-indigo-500/60 transition-colors;
 }
+
+/* Hero Title Animation */
+@keyframes heroGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes heroSubtlePulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 15px rgba(99, 102, 241, 0.25));
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.5));
+  }
+}
+
+.hero-name-animated {
+  background: linear-gradient(
+    90deg,
+    #6366f1 0%,
+    #a855f7 25%,
+    #ec4899 50%,
+    #3b82f6 75%,
+    #6366f1 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  display: inline-block;
+  animation: heroGradientFlow 4s ease-in-out infinite, heroSubtlePulse 5s ease-in-out infinite;
+  transition: filter 0.3s ease;
+  transform-origin: center center;
+}
+
+.hero-name-animated:hover {
+  filter: drop-shadow(0 0 35px rgba(168, 85, 247, 0.7)) !important;
+}

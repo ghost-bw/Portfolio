@@ -100,20 +100,41 @@ const skillCategories = [
 const Skills = () => {
   const sectionRef = useRef(null);
   const containerRef = useRef(null);
+  const headingRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(".skill-card", 
-        { scale: 0.9, opacity: 0 },
+      // Header animation
+      gsap.fromTo(headingRef.current,
+        { opacity: 0, y: 40 },
         {
-          scale: 1,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: "back.out(1.7)",
+          y: 0,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: headingRef.current,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
+          }
+        }
+      );
+
+      // Staggered 3D tilt wave animation
+      gsap.fromTo(".skill-card", 
+        { y: 70, opacity: 0, rotateX: -15, scale: 0.88, transformPerspective: 800 },
+        {
+          y: 0,
+          opacity: 1,
+          rotateX: 0,
+          scale: 1,
+          duration: 1,
+          stagger: 0.12,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: containerRef.current,
-            start: "top 80%",
+            start: "top 82%",
+            toggleActions: "play none none reverse",
           }
         }
       );
@@ -125,7 +146,7 @@ const Skills = () => {
   return (
     <section ref={sectionRef} id="skills" className="py-20 bg-transparent px-4">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+        <div ref={headingRef} className="text-center mb-16">
           <h2 className="text-xs sm:text-sm text-indigo-600 dark:text-indigo-400 font-black tracking-widest uppercase mb-3 px-2">Tech Stack</h2>
           <p className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 dark:text-white font-playfair leading-tight px-2">
             Skills & Expertise
@@ -146,7 +167,7 @@ const Skills = () => {
                   category.title.trim() === 'Soft Skills' ? (
                     <span 
                       key={sIndex} 
-                      className="px-4 py-2 rounded-xl bg-white/60 dark:bg-white/10 text-gray-800 dark:text-gray-200 text-sm font-bold border border-white/40 dark:border-white/5 transition-transform hover:scale-110 cursor-default"
+                      className="px-4 py-2 rounded-xl bg-white/60 dark:bg-white/10 text-gray-800 dark:text-gray-200 text-sm font-bold border border-white/40 dark:border-white/5 transition-all duration-300 hover:scale-110 hover:-translate-y-0.5 cursor-default shadow-sm"
                     >
                       {skill.name}
                     </span>
@@ -154,7 +175,7 @@ const Skills = () => {
                     <span 
                       key={sIndex} 
                       title={skill.name}
-                      className="p-3 rounded-xl bg-white/60 dark:bg-white/10 text-gray-800 dark:text-gray-200 text-2xl border border-white/40 dark:border-white/5 transition-transform hover:scale-110 cursor-default flex items-center justify-center"
+                      className="p-3 rounded-xl bg-white/60 dark:bg-white/10 text-gray-800 dark:text-gray-200 text-2xl border border-white/40 dark:border-white/5 transition-all duration-300 hover:scale-125 hover:-translate-y-1 hover:rotate-6 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-default flex items-center justify-center shadow-sm"
                     >
                       {skill.icon}
                     </span>

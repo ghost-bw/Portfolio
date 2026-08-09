@@ -11,35 +11,44 @@ const About = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Heading animation
+      // Heading animation - text reveal & smooth float
       gsap.fromTo(headingRef.current, 
-        { y: 50, opacity: 0 },
+        { y: 50, opacity: 0, letterSpacing: "-0.02em" },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
+          letterSpacing: "0em",
+          duration: 1.2,
           ease: "power3.out",
           scrollTrigger: {
             trigger: headingRef.current,
-            start: "top 90%",
-            toggleActions: "play none none none",
+            start: "top 85%",
+            toggleActions: "play none none reverse",
           }
         }
       );
 
-      // Cards animation
+      // Cards 3D perspective reveal animation
       gsap.fromTo(".about-card", 
-        { y: 60, opacity: 0 },
+        { 
+          y: 80, 
+          opacity: 0, 
+          rotationY: 20, 
+          transformPerspective: 1000,
+          scale: 0.9
+        },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
-          stagger: 0.2,
-          ease: "power3.out",
+          rotationY: 0,
+          scale: 1,
+          duration: 1.1,
+          stagger: 0.18,
+          ease: "back.out(1.4)",
           scrollTrigger: {
             trigger: cardsRef.current,
-            start: "top 85%",
-            toggleActions: "play none none none",
+            start: "top 80%",
+            toggleActions: "play none none reverse",
           }
         }
       );

@@ -2,6 +2,10 @@ import React from 'react';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import { HiArrowNarrowRight } from 'react-icons/hi';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 // Image Imports
 import resumeProImg1 from '../assets/RProfile.ai/image.png';
@@ -86,6 +90,7 @@ const ProjectImageSlider = ({ images, title, onImageClick }) => {
             src={img}
             alt={`${title} screenshot ${idx + 1}`}
             loading="lazy"
+            decoding="async"
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
               isCurrent ? 'opacity-100' : 'opacity-0 pointer-events-none'
             }`}
@@ -98,6 +103,31 @@ const ProjectImageSlider = ({ images, title, onImageClick }) => {
 
 const Projects = () => {
   const [selectedImage, setSelectedImage] = React.useState(null);
+  const sectionRef = React.useRef(null);
+  const gridRef = React.useRef(null);
+
+  React.useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(".project-card",
+        { y: 85, opacity: 0, scale: 0.92 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 1,
+          stagger: 0.16,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          }
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   React.useEffect(() => {
     const handleKeyDown = (e) => {
@@ -110,7 +140,7 @@ const Projects = () => {
   }, []);
 
   return (
-    <section id="projects" className="py-20 bg-transparent px-4">
+    <section ref={sectionRef} id="projects" className="py-20 bg-transparent px-4">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 sm:mb-16 gap-6 text-center md:text-left">
           <div className="w-full">
@@ -129,9 +159,9 @@ const Projects = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 auto-rows-fr">
+        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 auto-rows-fr">
           {allProjects.map((project, index) => (
-            <div key={index} className="group bg-white dark:bg-slate-900 overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 hover:shadow-2xl transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1 flex flex-col h-full">
+            <div key={index} className="project-card group bg-white dark:bg-slate-900 overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 hover:shadow-2xl transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1 flex flex-col h-full">
               <div className="h-32 bg-gray-100 dark:bg-gray-800 flex items-center justify-center relative overflow-hidden shrink-0">
                 {project.images && project.images.length > 0 ? (
                   <ProjectImageSlider 

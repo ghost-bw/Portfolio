@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -6,11 +6,19 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Qualifications from './components/Qualifications';
 import Projects from './components/Projects';
-import ProjectsPage from './components/ProjectsPage';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
-import Chatbot from './components/Chatbot';
+
+// Lazy-loaded routes & components for fast initial load speed
+const ProjectsPage = lazy(() => import('./components/ProjectsPage'));
+const Chatbot = lazy(() => import('./components/Chatbot'));
+
+const PageLoader = () => (
+  <div className="min-h-screen flex items-center justify-center bg-pink-50 dark:bg-[#020617]">
+    <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+  </div>
+);
 
 const Home = ({ isDark }) => (
   <main className="relative z-10">
@@ -46,11 +54,16 @@ const App = () => {
         <CustomCursor />
         <Navbar isDark={isDark} setIsDark={setIsDark} />
         
-        <Routes>
-          <Route path="/" element={<Home isDark={isDark} />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-        </Routes>
-        <Chatbot />
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<Home isDark={isDark} />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+          </Routes>
+        </Suspense>
+        
+        <Suspense fallback={null}>
+          <Chatbot />
+        </Suspense>
       </div>
     </Router>
   );

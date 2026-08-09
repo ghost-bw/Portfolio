@@ -15,16 +15,18 @@ const Contact = () => {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(containerRef.current, 
-        { y: 40, opacity: 0 },
+        { y: 70, opacity: 0, scale: 0.88, rotateX: 12, transformPerspective: 1000 },
         {
           y: 0,
           opacity: 1,
+          scale: 1,
+          rotateX: 0,
           duration: 1.2,
           ease: "power3.out",
           scrollTrigger: {
             trigger: containerRef.current,
-            start: "top 90%",
-            toggleActions: "play none none none",
+            start: "top 85%",
+            toggleActions: "play none none reverse",
           }
         }
       );

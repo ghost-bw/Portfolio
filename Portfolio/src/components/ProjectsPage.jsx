@@ -185,6 +185,7 @@ const ProjectImageSlider = ({ images, title, onImageClick }) => {
             src={img}
             alt={`${title} screenshot ${idx + 1}`}
             loading="lazy"
+            decoding="async"
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
               isCurrent ? 'opacity-100' : 'opacity-0 pointer-events-none'
             }`}

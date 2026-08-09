@@ -37,23 +37,61 @@ const qualifications = [
 
 const Qualifications = () => {
   const sectionRef = useRef(null);
+  const lineRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(".timeline-item", 
-        { x: -50, opacity: 0 },
+      // Timeline vertical line drawing animation
+      gsap.fromTo(lineRef.current,
+        { scaleY: 0, transformOrigin: "top center" },
         {
-          x: 0,
-          opacity: 1,
-          duration: 1,
-          stagger: 0.3,
-          ease: "power3.out",
+          scaleY: 1,
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 80%",
+            start: "top 75%",
+            end: "bottom 85%",
+            scrub: 1,
           }
         }
       );
+
+      // Timeline items staggered slide & dot pop
+      const items = gsap.utils.toArray(".timeline-item");
+      items.forEach((item) => {
+        const dot = item.querySelector(".timeline-dot");
+        const card = item.querySelector(".timeline-card");
+
+        gsap.fromTo(dot,
+          { scale: 0, opacity: 0 },
+          {
+            scale: 1.2,
+            opacity: 1,
+            duration: 0.6,
+            ease: "back.out(2)",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 85%",
+              toggleActions: "play none none reverse",
+            }
+          }
+        );
+
+        gsap.fromTo(card,
+          { x: -60, opacity: 0, rotate: -2 },
+          {
+            x: 0,
+            opacity: 1,
+            rotate: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 85%",
+              toggleActions: "play none none reverse",
+            }
+          }
+        );
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -84,12 +122,15 @@ const Qualifications = () => {
           </p>
         </div>
 
-        <div className="relative border-l-2 border-indigo-600/30 dark:border-indigo-400/20 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-8">
+        <div className="relative ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-8">
+          {/* Animated Growing Vertical Line */}
+          <div ref={lineRef} className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 opacity-60" />
+
           {qualifications.map((item, index) => (
             <div key={index} className="timeline-item relative">
-              <div className="absolute -left-[35px] sm:-left-[49px] top-1.5 w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-indigo-600 dark:bg-indigo-500 border-4 border-white dark:border-[#020617] shadow-xl" />
+              <div className="timeline-dot absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-indigo-600 dark:bg-indigo-500 border-4 border-white dark:border-[#020617] shadow-xl" />
               
-              <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0f172a] border border-gray-200 dark:border-white/10 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-[1.01] hover:-translate-y-0.5">
+              <div className="timeline-card p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0f172a] border border-gray-200 dark:border-white/10 shadow-md hover:shadow-xl transition-all duration-300 hover:scale-[1.015] hover:-translate-y-0.5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
                   <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full w-fit ${item.type === 'experience' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'}`}>
                     {item.type}
