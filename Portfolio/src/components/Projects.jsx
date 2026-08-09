@@ -15,8 +15,9 @@ import taskMgmtImg2 from '../assets/Task Management Agent/image copy.png';
 const allProjects = [
   {
     title: 'ResumePro',
-    description: 'An AI-powered career pr eparation platform combining ATS resume optimization, mock interviews, speech-to-text feedback, and coding challenge assessments.',
+    description: 'An AI-powered career preparation platform combining ATS resume optimization, mock interviews, speech-to-text feedback, and coding challenge assessments.',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'LangChain', 'OpenAI', 'Tailwind'],
+    categories: ['Full Stack', 'GenAI', 'Agentic Workflow'],
     github: 'https://github.com/ghost-bw/RProfile.ai',
     images: [resumeProImg1]
   },
@@ -24,6 +25,7 @@ const allProjects = [
     title: 'AutoIncident-Bot',
     description: 'An event-driven automation pipeline that detects CI/CD build/deployment failures via GitHub webhooks, diagnoses root causes using LLM agents, and creates deduplicated Jira tickets with Slack alerts.',
     tech: ['n8n', 'Jira API', 'Slack API', 'Supabase', 'GitHub Webhooks'],
+    categories: ['Agentic Workflow', 'GenAI'],
     github: 'https://github.com/ghost-bw/AutoIncident-Bot',
     images: [incidentBotImg1]
   },
@@ -31,6 +33,7 @@ const allProjects = [
     title: 'Nexawear',
     description: 'MERN Stack clothing brand featuring an AI-powered virtual trial system, WhatsApp automation, and an admin dashboard.',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Gemini API', 'Tailwind'],
+    categories: ['Full Stack', 'GenAI'],
     github: 'https://github.com/ghost-bw/AI-POWERED-CLOTHINGBRAND',
     images: [nexawearImg1, nexawearImg2, nexawearImg3]
   },
@@ -38,10 +41,22 @@ const allProjects = [
     title: 'Task Management Agent',
     description: 'LLM-Powered Text-to-SQL Assistant using LangChain and LangGraph for dynamic natural language to SQL conversion with memory.',
     tech: ['LangChain', 'LangGraph', 'Groq API', 'SQLite', 'Streamlit', 'Python'],
+    categories: ['Agentic Workflow', 'GenAI', 'AI/ML'],
     github: 'https://github.com/ghost-bw/SQL_AGENT',
     images: [taskMgmtImg1, taskMgmtImg2]
   }
 ];
+
+const FILTERS = ['All', 'AI/ML', 'Data Analyst', 'GenAI', 'Agentic Workflow', 'Full Stack'];
+
+const filterColors = {
+  'All':              'from-indigo-500 to-purple-600',
+  'AI/ML':            'from-blue-500 to-cyan-500',
+  'Data Analyst':     'from-emerald-500 to-teal-500',
+  'GenAI':            'from-violet-500 to-purple-600',
+  'Agentic Workflow': 'from-orange-500 to-amber-500',
+  'Full Stack':       'from-pink-500 to-rose-500',
+};
 
 const ProjectImageSlider = ({ images, title, onImageClick }) => {
   const [currentIndex, setCurrentIndex] = React.useState(0);
@@ -107,10 +122,10 @@ const Projects = () => {
           
           <Link 
             to="/projects"
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-indigo-400/30 text-indigo-600 dark:text-indigo-400 font-bold text-base sm:text-lg hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-400 dark:hover:text-gray-900 transition-all shadow-md group"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white dark:bg-slate-900 border border-gray-200 dark:border-indigo-400/30 text-indigo-600 dark:text-indigo-400 font-bold text-sm hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-400 dark:hover:text-gray-900 transition-all shadow-sm group whitespace-nowrap"
           >
             <span>View All</span>
-            <HiArrowNarrowRight className="transition-transform duration-500 group-hover:translate-x-1" size={20} />
+            <HiArrowNarrowRight className="transition-transform duration-500 group-hover:translate-x-1" size={16} />
           </Link>
         </div>
 

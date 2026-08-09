@@ -4,13 +4,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { 
   SiC, SiCplusplus, SiPython, SiJavascript, SiHtml5, SiCss, SiGnubash,
-  SiLangchain, SiStreamlit, SiNumpy, SiPandas,
+  SiLangchain, SiStreamlit, SiNumpy, SiPandas, SiScikitlearn, SiJupyter,
   SiReact, SiNodedotjs, SiExpress, SiTailwindcss, SiGreensock, SiSupabase, SiThreedotjs,
   SiMysql, SiMongodb, SiSqlite, SiCloudinary,
   SiGit, SiLinux, SiN8N, SiFigma, SiVercel, SiNetlify,
   SiOllama, SiLanggraph
 } from 'react-icons/si';
-import { FaAws, FaDatabase, FaChartBar, FaFileExcel, FaSync } from 'react-icons/fa';
+import { FaAws, FaDatabase, FaChartBar, FaFileExcel, FaSync, FaJava } from 'react-icons/fa';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,6 +22,7 @@ const skillCategories = [
       { name: 'C++', icon: <SiCplusplus /> },
       { name: 'Python', icon: <SiPython /> },
       { name: 'JavaScript', icon: <SiJavascript /> },
+      { name: 'Java', icon: <FaJava /> },
       { name: 'HTML', icon: <SiHtml5 /> },
       { name: 'CSS', icon: <SiCss /> },
       { name: 'bash', icon: <SiGnubash /> }
@@ -34,9 +35,11 @@ const skillCategories = [
       { name: 'Langchain', icon: <SiLangchain /> },
       { name: 'LangGraph', icon: <SiLanggraph /> },
       { name: 'Ollama', icon: <SiOllama /> },
+      { name: 'scikit-learn', icon: <SiScikitlearn /> },
       { name: 'Streamlit', icon: <SiStreamlit /> },
       { name: 'NumPy', icon: <SiNumpy /> },
-      { name: 'Pandas', icon: <SiPandas /> }
+      { name: 'Pandas', icon: <SiPandas /> },
+      { name: 'Jupyter', icon: <SiJupyter /> }
     ],
     color: 'from-purple-500 to-pink-500',
   },

@@ -1,5 +1,6 @@
 import React from 'react';
 import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
+import { SiLeetcode } from 'react-icons/si';
 
 const Footer = () => {
   return (
@@ -17,6 +18,10 @@ const Footer = () => {
           <a href="https://instagram.com/raunakprabhakar5" target="_blank" rel="noopener noreferrer" className="text-gray-600 dark:text-gray-400 hover:text-pink-600 dark:hover:text-white transition-colors text-xl">
             <span className="sr-only">Instagram</span>
             <FaInstagram />
+          </a>
+          <a href="https://leetcode.com/u/Raunak_Prabhakar/" target="_blank" rel="noopener noreferrer" className="text-gray-600 dark:text-gray-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors text-xl">
+            <span className="sr-only">LeetCode</span>
+            <SiLeetcode />
           </a>
         </div>
         <div className="mt-8 md:mt-0 md:order-1">

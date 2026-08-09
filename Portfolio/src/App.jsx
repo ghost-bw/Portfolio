@@ -10,6 +10,7 @@ import ProjectsPage from './components/ProjectsPage';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
+import Chatbot from './components/Chatbot';
 
 const Home = ({ isDark }) => (
   <main className="relative z-10">
@@ -49,6 +50,7 @@ const App = () => {
           <Route path="/" element={<Home isDark={isDark} />} />
           <Route path="/projects" element={<ProjectsPage />} />
         </Routes>
+        <Chatbot />
       </div>
     </Router>
   );
