@@ -68,7 +68,7 @@ const Hero = ({ isDark }) => {
           </div>
           
           <p ref={subtitleRef} className="mt-4 max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-gray-700 dark:text-gray-200 leading-relaxed font-medium px-2">
-            CS Undergraduate at NIT Meghalaya (CGPA 9.41) · Software Developer · Full-Stack Engineer · AI/ML Builder · Data Analyst — turning complex data and business logic into scalable, intelligent systems.
+            CS Undergraduate at NIT Meghalaya (CGPA 9.45) · Software Developer · Full-Stack Engineer · AI/ML Builder · Data Analyst — turning complex data and business logic into scalable, intelligent systems.
           </p>
           
           <div ref={ctaRef} className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 px-4">
