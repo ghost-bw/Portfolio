@@ -23,7 +23,7 @@ const About = () => {
           scrollTrigger: {
             trigger: headingRef.current,
             start: "top 85%",
-            toggleActions: "play none none reverse",
+            once: true,
           }
         }
       );
@@ -48,7 +48,7 @@ const About = () => {
           scrollTrigger: {
             trigger: cardsRef.current,
             start: "top 80%",
-            toggleActions: "play none none reverse",
+            once: true,
           }
         }
       );

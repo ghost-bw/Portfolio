@@ -26,7 +26,7 @@ const Contact = () => {
           scrollTrigger: {
             trigger: containerRef.current,
             start: "top 85%",
-            toggleActions: "play none none reverse",
+            once: true,
           }
         }
       );

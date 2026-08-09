@@ -71,7 +71,7 @@ const Qualifications = () => {
             scrollTrigger: {
               trigger: item,
               start: "top 85%",
-              toggleActions: "play none none reverse",
+              once: true,
             }
           }
         );
@@ -87,7 +87,7 @@ const Qualifications = () => {
             scrollTrigger: {
               trigger: item,
               start: "top 85%",
-              toggleActions: "play none none reverse",
+              once: true,
             }
           }
         );

@@ -115,7 +115,7 @@ const Skills = () => {
           scrollTrigger: {
             trigger: headingRef.current,
             start: "top 88%",
-            toggleActions: "play none none reverse",
+            once: true,
           }
         }
       );
@@ -134,7 +134,7 @@ const Skills = () => {
           scrollTrigger: {
             trigger: containerRef.current,
             start: "top 82%",
-            toggleActions: "play none none reverse",
+            once: true,
           }
         }
       );
