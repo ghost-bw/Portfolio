@@ -4,7 +4,7 @@ import { IoChatbubbleEllipsesSharp } from 'react-icons/io5';
 
 const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY;
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const MODEL = 'llama-3.1-8b-instant';
+const MODEL = 'openai/gpt-oss-120b';
 
 const SYSTEM_PROMPT = `You are Raunak's personal AI assistant embedded in his portfolio website. Your ONLY job is to answer questions about Raunak Prabhakar — his background, skills, projects, experience, and how to contact him.
 
