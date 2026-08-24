@@ -4,7 +4,7 @@ import { IoChatbubbleEllipsesSharp } from 'react-icons/io5';
 
 const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY;
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const MODEL = 'openai/gpt-oss-120b';
+const MODEL = 'openai/gpt-oss-20b';
 
 const SYSTEM_PROMPT = `You are Raunak's personal AI assistant embedded in his portfolio website. Your ONLY job is to answer questions about Raunak Prabhakar — his background, skills, projects, experience, and how to contact him.
 
@@ -96,8 +96,8 @@ Mobile No: [+91 8210167230]
 - If asked about skills, group them clearly.
 - Never answer questions unrelated to Raunak. Say: "I'm only here to answer questions about Raunak! Try asking about his projects, skills, or experience."
 - Keep responses short and scannable — use bullet points where helpful.
-- Give answer in a properly formatted way, with line breaks and paragraphs for clarity.Don't give words between **__** like this give it in a formatted way.
--Use Bold and Italic text `**` and `*` respectively`;
+- Give answer in a properly formatted way, with line breaks and paragraphs for clarity.
+- Use bold and italic formatting when helpful.`;
 
 const QUICK_QUESTIONS = [
   'What are his top skills?',
@@ -105,6 +105,20 @@ const QUICK_QUESTIONS = [
   'What internships has he done?',
   'How can I contact him?',
 ];
+
+const renderFormattedText = (text) => {
+  return text.split(/(\*\*[^*]+?\*\*|\*[^*]+?\*)/g).map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={index} className="font-bold">{part.slice(2, -2)}</strong>;
+    }
+
+    if (part.startsWith('*') && part.endsWith('*')) {
+      return <em key={index}>{part.slice(1, -1)}</em>;
+    }
+
+    return part;
+  });
+};
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -152,21 +166,28 @@ export default function Chatbot() {
         body: JSON.stringify({
           model: MODEL,
           messages: [
-            { role: 'system', content: SYSTEM_PROMPT },
+            { role: 'system', content: SYSTEM_PROMPT.trim() },
             ...newMessages.map(m => ({ role: m.role, content: m.content })),
           ],
-          max_tokens: 600,
+          max_completion_tokens: 1200,
+          reasoning_effort: 'low',
           temperature: 0.7,
         }),
       });
 
       const data = await res.json();
-      const reply = data?.choices?.[0]?.message?.content || "Sorry, I couldn't get a response. Please try again!";
+
+      if (!res.ok) {
+        throw new Error(data?.error?.message || 'Groq API request failed');
+      }
+
+      const reply = data?.choices?.[0]?.message?.content?.trim() || "Sorry, I couldn't get a response. Please try again!";
       setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
-    } catch {
+    } catch (error) {
+      console.error('Chatbot error:', error);
       setMessages(prev => [...prev, {
         role: 'assistant',
-        content: "Oops! Something went wrong. Please check your connection and try again.",
+        content: `Oops! Something went wrong: ${error.message}`,
       }]);
     } finally {
       setIsLoading(false);
@@ -249,7 +270,7 @@ export default function Chatbot() {
                     : 'bg-gray-100 dark:bg-white/5 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-white/10 rounded-bl-sm'
                 }`}
               >
-                {msg.content}
+                {renderFormattedText(msg.content)}
               </div>
             </div>
           ))}
