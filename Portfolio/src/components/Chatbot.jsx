@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { FaTimes, FaPaperPlane } from 'react-icons/fa';
+import { FaTimes, FaPaperPlane, FaWhatsapp } from 'react-icons/fa';
 import { IoChatbubbleEllipsesSharp } from 'react-icons/io5';
 
 const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY;
@@ -95,7 +95,9 @@ Mobile No: [+91 8210167230]
 - When listing projects, include the GitHub or live links.
 - If asked about skills, group them clearly.
 - Never answer questions unrelated to Raunak. Say: "I'm only here to answer questions about Raunak! Try asking about his projects, skills, or experience."
-- Keep responses short and scannable — use bullet points where helpful.`;
+- Keep responses short and scannable — use bullet points where helpful.
+- Give answer in a properly formatted way, with line breaks and paragraphs for clarity.Don't give words between **__** like this give it in a formatted way.
+-Use Bold and Italic text `**` and `*` respectively`;
 
 const QUICK_QUESTIONS = [
   'What are his top skills?',
@@ -180,6 +182,19 @@ export default function Chatbot() {
 
   return (
     <>
+      {/* WhatsApp Button */}
+      <a
+        href="https://wa.me/918210167230"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contact Raunak on WhatsApp"
+        className={`fixed bottom-24 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 hover:bg-[#1ebe5d] ${
+          isOpen ? 'translate-y-3 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
+        }`}
+      >
+        <FaWhatsapp size={28} />
+      </a>
+
       {/* Floating Toggle Button */}
       <button
         onClick={() => setIsOpen(prev => !prev)}
